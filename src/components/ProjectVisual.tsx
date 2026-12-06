@@ -38,12 +38,15 @@ function Agents({ active, labels }: { active: boolean; labels?: string[] }) {
         />
       ))}
       {nodes.map(([x, y], i) => (
-        <motion.g key={`n${i}`} animate={{ scale: active && i === 1 ? 1.15 : 1 }} style={{ originX: `${x}px`, originY: `${y}px` }} transition={spring}>
+        <g key={`n${i}`}>
+          {i === 1 && (
+            <motion.rect x={x - 30} y={y - 18} width={60} height={36} rx={18} fill="none" stroke={E} initial={false} animate={{ opacity: active ? 0.6 : 0 }} transition={{ duration: 0.4 }} />
+          )}
           <rect x={x - 26} y={y - 14} width={52} height={28} rx={14} fill={i === 1 ? E : G} />
           <text x={x} y={y + 4} textAnchor="middle" fontSize={9} fontFamily="var(--font-mono)" fill={C} opacity={0.85}>
             {(labels ?? ["plan", "search", "verify", "write"])[i]}
           </text>
-        </motion.g>
+        </g>
       ))}
       <circle cx={170} cy={110} r={22} fill={C} />
       <motion.circle cx={170} cy={110} r={32} fill="none" stroke={C} strokeOpacity={0.4} animate={{ r: active ? 38 : 32 }} transition={spring} />
@@ -195,7 +198,7 @@ function Migration({ active }: { active: boolean; labels?: string[] }) {
         </motion.text>
       ))}
       <motion.line x1={140} y1={113} x2={200} y2={113} stroke={E} strokeWidth={1.4} strokeDasharray="4 4" animate={{ strokeDashoffset: active ? -32 : 0 }} transition={{ duration: 0.8, ease: "linear", repeat: active ? Infinity : 0 }} />
-      <motion.circle cx={170} cy={113} r={15} fill={E} animate={{ scale: active ? 1.12 : 1 }} style={{ transformOrigin: "170px 113px" }} transition={spring} />
+      <motion.circle cx={170} cy={113} fill={E} initial={false} animate={{ r: active ? 17 : 15 }} transition={spring} />
       <text x={170} y={116} textAnchor="middle" fontSize={8} fontFamily={MONO} fill={C}>agent</text>
     </svg>
   );
@@ -270,7 +273,7 @@ function Web({ active }: { active: boolean; labels?: string[] }) {
       <rect x={34} y={70} width={80} height={7} rx={3} fill={G2} />
       {/* cart */}
       <rect x={278} y={50} width={28} height={20} rx={6} fill={G2} />
-      <motion.circle cx={304} cy={50} r={7} fill={E} initial={false} animate={{ scale: active ? 1 : 0 }} style={{ transformOrigin: "304px 50px" }} transition={spring} />
+      <motion.circle cx={304} cy={50} fill={E} initial={false} animate={{ r: active ? 7 : 0 }} transition={spring} />
       <motion.text x={304} y={53} textAnchor="middle" fontSize={8} fontFamily={MONO} fill={C} initial={false} animate={{ opacity: active ? 1 : 0 }}>1</motion.text>
       {[0, 1, 2].map((i) => (
         <motion.g key={i} initial={false} animate={{ y: active && i === 1 ? -8 : 0 }} transition={spring}>
